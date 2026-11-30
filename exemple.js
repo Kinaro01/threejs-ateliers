@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { prepareScene } from './scene.js';
 const { scene, camera, renderer } = prepareScene();
-const geometry = new THREE.SphereGeometry(1, 32, 16);
-const material = new THREE.MeshStandardMaterial({ color: '#44c1e8' });
-const sphere = new THREE.Mesh(geometry, material);
-scene.add(sphere);
-const light = new THREE.DirectionalLight(0xffffff, 3);
-light.position.set(3, 4, 5);
-scene.add(light);
-const ambient = new THREE.AmbientLight(0xffffff, 0.5);
-scene.add(ambient);
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshBasicMaterial({ color: '#fdb228' });
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+renderer.setAnimationLoop((time) => {
+const seconds = time / 1000;
+cube.rotation.y = seconds * Math.PI / 2;
+cube.position.y = Math.sin(seconds * 2) * 0.35;
 renderer.render(scene, camera);
+});
