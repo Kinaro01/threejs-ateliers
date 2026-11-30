@@ -1,15 +1,14 @@
 import * as THREE from 'three';
 import { prepareScene } from './scene.js';
 const { scene, camera, renderer } = prepareScene();
-const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshBasicMaterial({ color: '#fdb228' });
-const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
+const group = new THREE.Group();
+const shape = new THREE.BoxGeometry(0.6, 0.6, 0.6);
+const paint = new THREE.MeshNormalMaterial();
+const left = new THREE.Mesh(shape, paint);
+const right = new THREE.Mesh(shape, paint);
+left.position.x = -1;
+right.position.x = 1;
+group.add(left, right);
+group.rotation.y = Math.PI / 4;
+scene.add(group);
 renderer.render(scene, camera);
-const button = document.createElement('button');
-button.textContent = 'Tourner le cube';
-document.body.append(button);
-button.addEventListener('click', () => {
-cube.rotation.y += Math.PI / 6;
-renderer.render(scene, camera);
-});
