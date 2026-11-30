@@ -5,4 +5,8 @@ const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.MeshBasicMaterial({ color: '#fdb228' });
 const cube = new THREE.Mesh(geometry, material);
 scene.add(cube);
+scene.add(new THREE.AxesHelper(3));
+cube.position.x = 1;
+cube.rotation.y = Math.PI / 4;
+cube.scale.y = 1.5;
 renderer.render(scene, camera);
