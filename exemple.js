@@ -5,9 +5,11 @@ const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.MeshBasicMaterial({ color: '#fdb228' });
 const cube = new THREE.Mesh(geometry, material);
 scene.add(cube);
-renderer.setAnimationLoop((time) => {
-const seconds = time / 1000;
-cube.rotation.y = seconds * Math.PI / 2;
-cube.position.y = Math.sin(seconds * 2) * 0.35;
+renderer.render(scene, camera);
+const button = document.createElement('button');
+button.textContent = 'Tourner le cube';
+document.body.append(button);
+button.addEventListener('click', () => {
+cube.rotation.y += Math.PI / 6;
 renderer.render(scene, camera);
 });
